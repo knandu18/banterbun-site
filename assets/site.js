@@ -54,17 +54,6 @@
   $$('.mascot').forEach((m) => m.addEventListener('click', (e) => boop(m, e)));
 
   // (touch screens get no red cursor badge: it sat under the thumb. The hellos and card flips still play.)
-
-  // phones: the top bar is see-through; its text turns light while it sits over a dark section
-  const barEl = $('#bar');
-  if (barEl && touch && 'IntersectionObserver' in window) {
-    const dark = new Set();
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => (en.isIntersecting ? dark.add(en.target) : dark.delete(en.target)));
-      barEl.classList.toggle('is-dark', dark.size > 0);
-    }, { rootMargin: '0px 0px -93% 0px' }); // only the strip under the bar counts
-    $$('.plus, .foot').forEach((s) => io.observe(s));
-  }
   if (bun) bun.addEventListener('click', (e) => boop(bun, e, true)); // the hero already says hello in its bubble
 
   // ---------- mega wordmark fills the width ----------

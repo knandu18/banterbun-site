@@ -73,11 +73,10 @@ em { font-style: normal; font-family: var(--hand); color: var(--pen); font-size:
 .cursor.is-big { width: 92px; height: 92px; margin: -46px 0 0 -46px; }
 .cursor.is-big span { opacity: 1; transform: none; }
 /* touch: no cursor badge at all (it sat under the thumb).
-   Also no full-screen grain or blended top bar: both force a repaint of the whole page on every scroll frame. */
+   No full-screen paper grain either: a fixed blended layer over the whole page repaints on every scroll frame.
+   The top bar keeps its glass (inverting) look: it is small, so it stays cheap. */
 @media (hover: none), (pointer: coarse) {
   body::after { display: none; }
-  html .bar { mix-blend-mode: normal; color: var(--ink); background: transparent; transition: color .25s; }
-  html .bar.is-dark { color: var(--paper); }
   .cursor { display: none; }
 }
 .has-cursor, .has-cursor a, .has-cursor button, .has-cursor [data-cursor] { cursor: none; }
