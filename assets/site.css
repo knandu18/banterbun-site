@@ -111,7 +111,7 @@ em { font-style: normal; font-family: var(--hand); color: var(--pen); font-size:
 .hero__scroll i::after { content: ""; position: absolute; inset: 0; background: var(--pen); transform: translateY(-100%); animation: drip 1.8s var(--ease) infinite; }
 @keyframes drip { 60%, 100% { transform: translateY(100%); } }
 
-.bun { position: absolute; z-index: 4; left: calc(var(--fs) * .12); bottom: calc(var(--fs) * (.82 * var(--lines) - .2) + var(--mb)); width: calc(var(--fs) * .92); transform-origin: 50% 100%; }
+.bun { position: absolute; z-index: 4; left: calc(var(--fs) * .12); bottom: calc(var(--fs) * (.82 * var(--lines) + .03) + var(--mb)); width: calc(var(--fs) * .8); transform-origin: 50% 100%; }
 .bun img { width: 100%; transform-origin: 50% 100%; transition: transform .5s var(--ease); }
 .bun:hover .bun__face { transform: rotate(-4deg) scale(1.02); }
 .bun .bun__wave { position: absolute; left: -2%; bottom: 0; width: 104%; opacity: 0; transform: translateY(8%) scale(.92); transition: opacity .2s, transform .45s cubic-bezier(.34,1.56,.64,1); }
@@ -242,7 +242,12 @@ em { font-style: normal; font-family: var(--hand); color: var(--pen); font-size:
 .mega { position: relative; margin-top: 16vw; }
 .mega__word { display: inline-block; font: 800 22vw/.74 var(--display); font-stretch: 75%; letter-spacing: -.055em; white-space: nowrap; color: var(--ink); transform: translateY(.06em); }
 .mega__bun { position: absolute; width: 24vw; left: 56%; margin-left: -12vw; bottom: calc(var(--mfs, 22vw) * .53); z-index: 0; }
-.mega__word { position: relative; z-index: 1; }
+.mega__word { position: relative; z-index: 1; pointer-events: none; }
+
+/* ---------- boop ---------- */
+.mascot { cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-drag: none; }
+.bun { -webkit-tap-highlight-color: transparent; }
+.boop { position: fixed; z-index: 160; pointer-events: none; font: 400 34px/1 var(--hand); color: var(--pen); white-space: nowrap; text-shadow: 0 2px 0 var(--paper), 0 -2px 0 var(--paper), 2px 0 0 var(--paper), -2px 0 0 var(--paper); }
 
 /* ---------- footer ---------- */
 .foot { background: var(--ink); color: rgba(243,238,226,.6); padding: 22px var(--gut); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 14px; }

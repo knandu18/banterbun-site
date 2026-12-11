@@ -19,6 +19,36 @@
   let hi = 0;
   const bun = $('#bun'), bubble = $('#bunBubble');
 
+  // ---------- boop: every mascot reacts when touched ----------
+  // Uses the separate translate/scale/rotate properties, so it stacks on top of any GSAP transform.
+  const boopWords = ['boop!', 'hehe', 'boop!', 'hi!', 'boop!', 'yay!'];
+  let bw = 0;
+  function boop(el, e) {
+    if (!reduce) {
+      el.animate([
+        { translate: '0 0', scale: '1 1', rotate: '0deg' },
+        { translate: '0 4%', scale: '1.1 .86', rotate: '0deg', offset: 0.18 },
+        { translate: '0 -16%', scale: '.92 1.1', rotate: '-7deg', offset: 0.45 },
+        { translate: '0 0', scale: '1.06 .94', rotate: '4deg', offset: 0.72 },
+        { translate: '0 0', scale: '1 1', rotate: '0deg' },
+      ], { duration: 650, easing: 'cubic-bezier(.3,1.4,.5,1)' });
+    }
+    const t = document.createElement('span');
+    t.className = 'boop';
+    t.textContent = boopWords[bw++ % boopWords.length];
+    const r = el.getBoundingClientRect();
+    t.style.left = ((e && e.clientX) || r.left + r.width / 2) + 'px';
+    t.style.top = ((e && e.clientY) || r.top + r.height * 0.3) + 'px';
+    document.body.appendChild(t);
+    t.animate([
+      { transform: 'translate(-50%, -50%) scale(.4) rotate(-10deg)', opacity: 0 },
+      { transform: 'translate(-50%, -110%) scale(1.1) rotate(-6deg)', opacity: 1, offset: 0.3 },
+      { transform: 'translate(-50%, -220%) scale(1) rotate(-4deg)', opacity: 0 },
+    ], { duration: 900, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' }).onfinish = () => t.parentNode && t.parentNode.removeChild(t);
+  }
+  $$('.mascot').forEach((m) => m.addEventListener('click', (e) => boop(m, e)));
+  if (bun) bun.addEventListener('click', (e) => boop(bun, e));
+
   // ---------- mega wordmark fills the width ----------
   const mega = $('#mega');
   function fitMega() {
@@ -68,17 +98,13 @@
   // ---------- intro + hero ----------
   const heroTl = gsap.timeline({ paused: true });
   gsap.set('.hl__in', { yPercent: 110 });
-  gsap.set('.note--right', { opacity: 0, scale: 0.6, rotate: -18 });
   gsap.set(bun, { yPercent: 40, rotate: 12, opacity: 0 });
   gsap.set(['.hero__foot', '.bar'], { opacity: 0 });
   heroTl
     .to('.hl__in', { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.12 })
     .to(bun, { yPercent: 0, rotate: 0, opacity: 1, duration: 1.2, ease: 'elastic.out(1, .55)' }, 0.25)
     .to(['.hero__foot', '.bar'], { opacity: 1, duration: 0.8 }, 0.5)
-    .to(useOf('.hero .wrong > .ink--scribble'), { strokeDashoffset: 0, duration: 0.6, ease: 'power2.inOut' }, 0.95)
-    .to('.note--right', { opacity: 1, scale: 1, rotate: -7, duration: 0.7, ease: 'back.out(2.2)' }, 1.4)
-    .to(useOf('.note--right .ink--arrow'), { strokeDashoffset: 0, duration: 0.4 }, 1.6)
-    .to('.hero .marker', { scaleX: 1, duration: 0.7, ease: 'power3.inOut' }, 1.75);
+    .to('.hero .marker', { scaleX: 1, duration: 0.7, ease: 'power3.inOut' }, 1.0);
 
   const intro = $('#intro');
   if (intro && !sessionStorage.getItem('bb-intro')) {
@@ -206,7 +232,6 @@
   gsap.to('.plus__bun', { y: -14, duration: 0.5, ease: 'power1.out', yoyo: true, repeat: -1, repeatDelay: 0.2 });
 
   // finale
-  ScrollTrigger.create({ trigger: '.finale__ask', start: 'top 70%', once: true, onEnter: () => gsap.to(useOf('.finale .ink--scribble'), { strokeDashoffset: 0, duration: 0.6, delay: 0.6, ease: 'power2.inOut' }) });
   gsap.fromTo('.mega__bun', { yPercent: 70 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.mega', start: 'top bottom', end: 'bottom bottom', scrub: true } });
 
   addEventListener('load', () => ScrollTrigger.refresh());
