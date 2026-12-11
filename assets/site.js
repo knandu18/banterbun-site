@@ -53,11 +53,12 @@
   }
   $$('.mascot').forEach((m) => m.addEventListener('click', (e) => boop(m, e)));
 
-  // touch screens have no cursor: pop the red badge ("Boop", "Fix it", ...) where the finger lands
+  // touch screens have no cursor: pop the red badge ("Boop", "Fix it", ...) where the finger tapped.
+  // Listens for 'click', which the browser only fires for a real tap: never for a swipe or a scroll.
   const badge = $('#cursor');
   if (badge && matchMedia('(hover: none), (pointer: coarse)').matches) {
-    document.addEventListener('pointerdown', (e) => {
-      if (e.pointerType === 'mouse') return;
+    document.addEventListener('click', (e) => {
+      if (e.pointerType === 'mouse' || (!e.clientX && !e.clientY)) return; // ignore mouse and keyboard "clicks"
       const t = e.target.closest('[data-cursor]');
       if (!t) return;
       $('span', badge).textContent = t.dataset.cursor;
