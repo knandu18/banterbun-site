@@ -58,7 +58,8 @@
 
   <button class="bun" id="bun" type="button" aria-label="Say hello to the Banterbun bunny" data-cursor="Boop">
     <span class="bun__bubble" id="bunBubble" aria-live="polite">Hola!</span>
-    <img src="assets/img/bunny.png" alt="" width="600" height="600">
+    <img class="bun__face" src="assets/img/bunny.png" alt="" width="600" height="600">
+    <img class="bun__wave" src="assets/img/poses/wave.webp" alt="" width="679" height="900">
   </button>
   </div>
   <div class="hero__foot">
@@ -70,6 +71,7 @@
 <!-- ================= MANIFESTO ================= -->
 <section class="manifesto" id="manifesto">
   <div class="label"><span>(01)</span><span>The idea</span></div>
+  <img class="manifesto__bun" src="assets/img/poses/think.webp" alt="" width="726" height="900" loading="lazy">
   <p class="manifesto__text" id="manifestoText">Most language apps want you to be <span class="strike">perfect<svg class="ink ink--scribble" viewBox="0 0 300 60" preserveAspectRatio="none"><use href="#scribble"/></svg></span> <span class="note note--brave">brave</span>. We'd rather you just talk. Say the thing. Get it a little wrong. Someone who grew up speaking it fixes it, and tells you <span class="hi">why</span>. That's how it sticks.</p>
 </section>
 
@@ -102,7 +104,7 @@
           <p>“Ayer” is finished time,<br>so Spanish uses the past:<br><b>voy → fui</b></p>
           <span class="why__sig">— Marta</span>
         </div>
-        <img class="anatomy__bun" src="assets/img/bunny-300.png" alt="" width="300" height="300" data-a="3">
+        <img class="anatomy__bun" src="assets/img/poses/pen.webp" alt="" width="781" height="900" data-a="2" loading="lazy">
       </div>
     </div>
   </div>
@@ -114,6 +116,7 @@
     <div class="museum__head">
       <div class="label"><span>(03)</span><span>Mistake museum</span></div>
       <h2>Tap a mistake.<br>Learn the <em>why</em>.</h2>
+      <div class="museum__why" aria-hidden="true"><img src="assets/img/poses/why.webp" alt="" width="599" height="900" loading="lazy"><span>Why?</span></div>
     </div>
     <div class="museum__track" id="track">
       <article class="card card--paper" tabindex="0" data-cursor="Fix it">
@@ -184,7 +187,10 @@
 <section class="plus" id="plus">
   <div class="label label--inv"><span>(05)</span><span>Banterbun Plus</span></div>
   <div class="plus__grid">
-    <h2 class="plus__title">Free to talk.<br><span>Plus</span> to go further.</h2>
+    <div class="plus__side">
+      <h2 class="plus__title">Free to talk.<br><span>Plus</span> to go further.</h2>
+      <img class="plus__bun" src="assets/img/poses/cheer.webp" alt="" width="726" height="900" loading="lazy">
+    </div>
     <div class="plus__body">
       <p class="plus__lead">Chats, corrections and every <em>why</em> are free, for everyone, forever. Plus is for when you want more of everything.</p>
       <ul class="perks">
@@ -211,7 +217,7 @@
     <span class="finale__ios">iPhone after that.</span>
   </div>
   <div class="mega" aria-hidden="true">
-    <img class="mega__bun" src="assets/img/bunny.png" alt="" width="600" height="600" loading="lazy">
+    <img class="mega__bun" src="assets/img/poses/peek.webp" alt="" width="900" height="717" loading="lazy">
     <span class="mega__word" id="mega">banterbun</span>
   </div>
 </section>

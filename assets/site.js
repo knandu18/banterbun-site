@@ -26,6 +26,7 @@
     mega.style.fontSize = '100px';
     const w = mega.scrollWidth, target = innerWidth - parseFloat(getComputedStyle($('.finale')).paddingLeft) * 2;
     mega.style.fontSize = (100 * target / w) + 'px';
+    mega.parentElement.style.setProperty('--mfs', (100 * target / w) + 'px');
   }
   fitMega(); addEventListener('resize', fitMega);
   document.fonts && document.fonts.ready.then(fitMega);
@@ -33,7 +34,7 @@
   if (shot || reduce || !window.gsap) {
     root.classList.add('is-static');
     $('#intro') && $('#intro').remove();
-    if (bun) bun.addEventListener('click', () => { hi = (hi + 1) % hellos.length; bubble.textContent = hellos[hi]; });
+    if (bun) bun.addEventListener('click', () => { hi = (hi + 1) % hellos.length; bubble.textContent = hellos[hi]; bun.classList.add('is-waving'); clearTimeout(bun._t); bun._t = setTimeout(() => bun.classList.remove('is-waving'), 1600); });
     return;
   }
 
@@ -98,13 +99,14 @@
 
   // bunny: follow the pointer a little, say hello on click
   if (bun) {
-    const img = $('img', bun);
+    const img = $$('img', bun);
     addEventListener('pointermove', (e) => {
       const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
       gsap.to(img, { x: x * 26, y: y * 16, rotate: x * 6, duration: 0.8, ease: 'power3' });
     }, { passive: true });
     bun.addEventListener('click', () => {
       hi = (hi + 1) % hellos.length;
+      bun.classList.add('is-waving'); clearTimeout(bun._t); bun._t = setTimeout(() => bun.classList.remove('is-waving'), 1700);
       gsap.timeline()
         .to(bun, { y: -40, duration: 0.22, ease: 'power2.out' })
         .to(bun, { y: 0, duration: 0.6, ease: 'bounce.out' })
@@ -150,7 +152,7 @@
     .fromTo('.fix', { opacity: 0, scale: 0.4, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: 'back.out(2.5)' }, 2.45)
     .to('.why[data-a]', { opacity: 1, y: 0, duration: 0.45 }, 3.1)
     .to(useOf('.why__arrow'), { strokeDashoffset: 0, duration: 0.4 }, 3.3)
-    .fromTo('.anatomy__bun', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.6, ease: 'back.out(2)' }, 3.4)
+    .fromTo('.anatomy__bun', { opacity: 0, y: 60, rotate: 8 }, { opacity: 1, y: 0, rotate: 0, duration: 0.6, ease: 'back.out(2)' }, 1.9)
     .to({}, { duration: 0.3 }, 4);
 
   const total = aTl.duration();
@@ -197,6 +199,13 @@
   });
   $$('.label').forEach((l) => gsap.from(l, { '--w': 0, opacity: 0, x: -20, duration: 0.8, ease: 'expo.out', scrollTrigger: { trigger: l, start: 'top 90%' } }));
   gsap.from('.perks li', { opacity: 0, x: 30, duration: 0.7, ease: 'expo.out', stagger: 0.07, scrollTrigger: { trigger: '.perks', start: 'top 80%' } });
+
+  // poses
+  gsap.fromTo('.manifesto__bun', { yPercent: 30, rotate: 8 }, { yPercent: -30, rotate: -4, ease: 'none', scrollTrigger: { trigger: '.manifesto', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.from('.museum__why', { yPercent: 60, rotate: 20, opacity: 0, duration: 1, ease: 'back.out(1.8)', scrollTrigger: { trigger: '.museum', start: 'top 60%' } });
+  gsap.to('.museum__why', { rotate: -3, duration: 1.4, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  gsap.from('.plus__bun', { y: 80, opacity: 0, duration: 1, ease: 'back.out(2)', scrollTrigger: { trigger: '.plus', start: 'top 55%' } });
+  gsap.to('.plus__bun', { y: -14, duration: 0.5, ease: 'power1.out', yoyo: true, repeat: -1, repeatDelay: 0.2 });
 
   // finale
   ScrollTrigger.create({ trigger: '.finale__ask', start: 'top 70%', once: true, onEnter: () => gsap.to(useOf('.finale .ink--scribble'), { strokeDashoffset: 0, duration: 0.6, delay: 0.6, ease: 'power2.inOut' }) });
