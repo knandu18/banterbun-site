@@ -4,6 +4,7 @@
   const root = document.documentElement;
   const shot = root.classList.contains('shot');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const touch = matchMedia('(hover: none), (pointer: coarse)').matches;
   const desktop = matchMedia('(min-width: 901px)');
   const yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
 
@@ -21,9 +22,8 @@
 
   // ---------- boop: every mascot reacts when touched ----------
   // Uses the separate translate/scale/rotate properties, so it stacks on top of any GSAP transform.
-  const boopWords = ['boop!', 'hehe', 'boop!', 'hi!', 'boop!', 'yay!'];
   let bw = 0;
-  function boop(el, e) {
+  function boop(el, e, quiet) {
     if (!reduce) {
       el.animate([
         { translate: '0 0', scale: '1 1', rotate: '0deg' },
@@ -33,18 +33,23 @@
         { translate: '0 0', scale: '1 1', rotate: '0deg' },
       ], { duration: 650, easing: 'cubic-bezier(.3,1.4,.5,1)' });
     }
+    if (quiet) return;
+    // say hello in a new language, beside the mascot (the Boop badge sits on the finger, so keep clear of it)
     const t = document.createElement('span');
     t.className = 'boop';
-    t.textContent = boopWords[bw++ % boopWords.length];
+    t.textContent = hellos[bw++ % hellos.length];
     const r = el.getBoundingClientRect();
-    t.style.left = ((e && e.clientX) || r.left + r.width / 2) + 'px';
-    t.style.top = ((e && e.clientY) || r.top + r.height * 0.3) + 'px';
+    const right = r.right + 130 < innerWidth;           // room on the right? otherwise use the left side
+    t.style.left = (right ? r.right - r.width * 0.08 : r.left + r.width * 0.08) + 'px';
+    t.style.top = (r.top + r.height * 0.22) + 'px';
+    const sx = right ? '0%' : '-100%';
     document.body.appendChild(t);
     t.animate([
-      { transform: 'translate(-50%, -50%) scale(.4) rotate(-10deg)', opacity: 0 },
-      { transform: 'translate(-50%, -110%) scale(1.1) rotate(-6deg)', opacity: 1, offset: 0.3 },
-      { transform: 'translate(-50%, -220%) scale(1) rotate(-4deg)', opacity: 0 },
-    ], { duration: 900, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' }).onfinish = () => t.parentNode && t.parentNode.removeChild(t);
+      { transform: `translate(${sx}, -50%) scale(.4) rotate(-10deg)`, opacity: 0 },
+      { transform: `translate(${sx}, -70%) scale(1.08) rotate(-6deg)`, opacity: 1, offset: 0.18 },
+      { transform: `translate(${sx}, -80%) scale(1) rotate(-5deg)`, opacity: 1, offset: 0.75 },
+      { transform: `translate(${sx}, -120%) scale(.96) rotate(-4deg)`, opacity: 0 },
+    ], { duration: 1500, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' }).onfinish = () => t.parentNode && t.parentNode.removeChild(t);
   }
   $$('.mascot').forEach((m) => m.addEventListener('click', (e) => boop(m, e)));
 
@@ -66,7 +71,7 @@
       ], { duration: reduce ? 500 : 900, easing: 'cubic-bezier(.22,1,.36,1)' });
     }, { passive: true });
   }
-  if (bun) bun.addEventListener('click', (e) => boop(bun, e));
+  if (bun) bun.addEventListener('click', (e) => boop(bun, e, true)); // the hero already says hello in its bubble
 
   // ---------- mega wordmark fills the width ----------
   const mega = $('#mega');
@@ -88,14 +93,19 @@
   }
 
   gsap.registerPlugin(ScrollTrigger, SplitText);
+  // phones: the address bar showing/hiding must not re-measure everything mid-scroll
+  ScrollTrigger.config({ ignoreMobileResize: true });
 
-  // ---------- smooth scroll ----------
-  const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1 });
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((t) => lenis.raf(t * 1000));
-  gsap.ticker.lagSmoothing(0);
+  // ---------- smooth scroll (mouse/trackpad only; phones keep native scrolling) ----------
+  const lenis = touch ? null : new Lenis({ lerp: 0.1, wheelMultiplier: 1 });
+  if (lenis) {
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
   $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
-    const t = $(a.getAttribute('href')); if (!t) return; e.preventDefault(); lenis.scrollTo(t, { duration: 1.4 });
+    const t = $(a.getAttribute('href')); if (!t) return; e.preventDefault();
+    if (lenis) lenis.scrollTo(t, { duration: 1.4 }); else t.scrollIntoView({ behavior: 'smooth' });
   }));
 
   const useOf = (sel, scope = document) => $$(sel + ' use', scope);
@@ -115,7 +125,8 @@
   }
 
   // ---------- intro + hero ----------
-  const heroTl = gsap.timeline({ paused: true });
+  // when the intro finishes, drop the leftover transforms so the bunny and headline scroll as plain page content
+  const heroTl = gsap.timeline({ paused: true, onComplete: () => gsap.set([bun, '.hl__in'], { clearProps: 'transform' }) });
   gsap.set('.hl__in', { yPercent: 110 });
   gsap.set(bun, { yPercent: 40, rotate: 12, opacity: 0 });
   gsap.set(['.hero__foot', '.bar'], { opacity: 0 });
@@ -128,9 +139,9 @@
   const intro = $('#intro');
   if (intro && !sessionStorage.getItem('bb-intro')) {
     sessionStorage.setItem('bb-intro', '1');
-    lenis.stop();
+    if (lenis) lenis.stop(); else root.style.overflow = 'hidden';
     gsap.set('.intro__word span', { yPercent: 105 });
-    gsap.timeline({ onComplete: () => { intro.remove(); lenis.start(); } })
+    gsap.timeline({ onComplete: () => { intro.remove(); if (lenis) lenis.start(); else root.style.overflow = ''; } })
       .to('.intro__word span', { yPercent: 0, duration: 0.9, ease: 'expo.out', stagger: 0.04 })
       .to('.intro__line use', { strokeDashoffset: 0, duration: 0.6, ease: 'power2.inOut' }, 0.5)
       .to('.intro__word span', { yPercent: -210, duration: 0.6, ease: 'expo.in', stagger: 0.025 }, 1.35)
