@@ -111,10 +111,10 @@ em { font-style: normal; font-family: var(--hand); color: var(--pen); font-size:
 .hero__scroll i::after { content: ""; position: absolute; inset: 0; background: var(--pen); transform: translateY(-100%); animation: drip 1.8s var(--ease) infinite; }
 @keyframes drip { 60%, 100% { transform: translateY(100%); } }
 
-.bun { position: absolute; z-index: 1; left: calc(var(--fs) * .3); bottom: calc(var(--fs) * (.82 * var(--lines) - .46) + var(--mb)); width: calc(var(--fs) * 1.25); transform-origin: 50% 100%; }
-.bun img { width: 100%; transform-origin: 50% 100%; transition: transform .5s var(--ease); -webkit-mask-image: linear-gradient(#000 70%, transparent 88%); mask-image: linear-gradient(#000 70%, transparent 88%); }
+.bun { position: absolute; z-index: 4; left: calc(var(--fs) * .12); bottom: calc(var(--fs) * (.82 * var(--lines) - .2) + var(--mb)); width: calc(var(--fs) * .92); transform-origin: 50% 100%; }
+.bun img { width: 100%; transform-origin: 50% 100%; transition: transform .5s var(--ease); }
 .bun:hover .bun__face { transform: rotate(-4deg) scale(1.02); }
-.bun .bun__wave { position: absolute; left: 6%; bottom: 0; width: 84%; opacity: 0; transform: translateY(8%) scale(.92); transition: opacity .2s, transform .45s cubic-bezier(.34,1.56,.64,1); }
+.bun .bun__wave { position: absolute; left: -2%; bottom: 0; width: 104%; opacity: 0; transform: translateY(8%) scale(.92); transition: opacity .2s, transform .45s cubic-bezier(.34,1.56,.64,1); }
 .bun .bun__face { transition: opacity .2s, transform .5s var(--ease); }
 .bun.is-waving .bun__face { opacity: 0; }
 .bun.is-waving .bun__wave { opacity: 1; transform: none; }
@@ -156,7 +156,7 @@ em { font-style: normal; font-family: var(--hand); color: var(--pen); font-size:
 .who b { color: var(--ink); }
 .slip { position: relative; display: inline-block; }
 .slip .ink--scribble { stroke-width: 6; }
-.fix { position: absolute; left: 50%; bottom: 86%; transform: translateX(-50%) rotate(-6deg); font: 400 1.05em/1 var(--hand); color: var(--pen); opacity: 0; }
+.fix { white-space: nowrap; position: absolute; left: 50%; bottom: 86%; transform: translateX(-50%) rotate(-6deg); font: 400 1.05em/1 var(--hand); color: var(--pen); opacity: 0; }
 .why { position: relative; align-self: flex-end; margin-right: 6%; max-width: 420px; font: 400 clamp(26px, 2.5vw, 40px)/1.05 var(--hand); color: var(--pen); }
 .why p { margin: 0; }
 .why b { font-weight: 400; color: var(--ink); background: linear-gradient(transparent 55%, var(--lime) 55%); }
@@ -182,6 +182,7 @@ em { font-style: normal; font-family: var(--hand); color: var(--pen); font-size:
 .card__s { margin: auto 0 0; font: 700 clamp(30px, 3vw, 50px)/1.08 var(--display); font-stretch: 82%; letter-spacing: -.03em; }
 .card__s[lang="ja"] { font-family: var(--display), "Yu Gothic", "Hiragino Sans", sans-serif; letter-spacing: 0; }
 .x { position: relative; display: inline-block; }
+.tw { white-space: nowrap; }
 .x::after { content: ""; position: absolute; left: -4%; right: -4%; top: 54%; height: .09em; background: var(--pen); border-radius: 9px; transform: scaleX(0) rotate(-3deg); transform-origin: left; transition: transform .45s var(--ease); }
 .fx { position: absolute; left: 50%; bottom: 80%; transform: translate(-50%, 12px) rotate(-6deg) scale(.7); font: 400 1em/1 var(--hand); font-style: normal; color: var(--pen); opacity: 0; white-space: nowrap; transition: opacity .3s .2s, transform .5s cubic-bezier(.34,1.56,.64,1) .2s; }
 .card__why { margin: 18px 0 0; min-height: 3em; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.45; opacity: 0; transform: translateY(8px); transition: opacity .4s .35s, transform .5s var(--ease) .35s; }
@@ -267,11 +268,17 @@ em { font-style: normal; font-family: var(--hand); color: var(--pen); font-size:
 
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
-  .anatomy { height: auto; }
-  .anatomy__pin { position: relative; height: auto; }
-  .anatomy__grid { grid-template-columns: 1fr; }
-  .anatomy__side { display: none; }
-  .anatomy__stage { min-height: 70svh; padding: 40px 0 60px; }
+  .anatomy { height: 360vh; }
+  .anatomy__pin { padding-top: 84px; padding-bottom: 20px; }
+  .anatomy__pin .label { margin-bottom: 18px; }
+  .anatomy__grid { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 10px; }
+  .anatomy__side { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 16px; }
+  .counter { font-size: 64px; }
+  .anatomy__steps { margin: 0; position: relative; min-height: 2.4em; }
+  .anatomy__steps li { position: absolute; inset: 0 auto auto 0; border: 0; padding: 0; font-size: 24px; color: var(--ink); opacity: 0; transform: translateY(10px); transition: opacity .3s, transform .4s var(--ease); }
+  .anatomy__steps li.on { opacity: 1; transform: none; }
+  .progress { grid-column: 1 / -1; margin-top: 12px; }
+  .anatomy__stage { min-height: 0; justify-content: center; gap: 12px; padding-bottom: 80px; }
   .museum__pin { position: relative; height: auto; padding-bottom: 80px; }
   .museum__track { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; scrollbar-width: none; }
   .museum__track::-webkit-scrollbar { display: none; }
@@ -286,13 +293,15 @@ em { font-style: normal; font-family: var(--hand); color: var(--pen); font-size:
   .hero__scroll { display: none; }
 }
 @media (max-width: 560px) {
-  .hero { min-height: 0; padding-top: 120px; }
+  .hero { min-height: 100svh; padding-top: 80px; }
   .hero__stage { --fs: 22.6vw; --lines: 3; }
-  .bun { width: calc(var(--fs) * 2.3); left: calc(var(--fs) * -.05); }
-  .bun__bubble { font-size: 13px; left: 80%; top: 22%; }
+  .bun { width: calc(var(--fs) * 2.7); left: calc(var(--fs) * -.04); }
+  .bun__bubble { font-size: 14px; left: 86%; top: 14%; }
   .msg { font-size: 28px; }
   .why { font-size: 28px; margin-right: 0; }
-  .anatomy__bun { width: 110px; left: auto; right: 0; bottom: 10px; }
+  .anatomy__bun { width: 92px; left: auto; right: -4px; bottom: 0; }
+  .msg { font-size: 25px; }
+  .why { font-size: 25px; }
   .manifesto { padding-top: 120px; }
   .museum__why { width: 96px; right: var(--gut); }
   .plus__bun { width: 96px; }

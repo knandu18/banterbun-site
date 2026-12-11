@@ -136,7 +136,7 @@
 
   // ---------- anatomy of a correction ----------
   const typed = $('#typed');
-  const chars = new SplitText(typed, { type: 'chars', charsClass: 'ch' }).chars.filter((c) => !c.closest('.fix'));
+  const chars = new SplitText(typed, { type: 'words,chars', wordsClass: 'tw', charsClass: 'ch' }).chars.filter((c) => !c.closest('.fix'));
   const stepN = $('#stepN'), stepBar = $('#stepBar'), steps = $$('#steps li');
   const aTl = gsap.timeline({ defaults: { ease: 'power2.out' } });
   gsap.set('[data-a]', { opacity: 0, y: 30 });
@@ -167,12 +167,15 @@
   // ---------- museum: sideways gallery ----------
   const museum = $('#museum'), track = $('#track');
 
+  // the correction plays as you scroll, on every screen size
+  ScrollTrigger.create({
+    trigger: '#anatomy', start: 'top top', end: 'bottom bottom', scrub: 0.6, animation: aTl,
+    onUpdate: (self) => setStep(self.progress),
+  });
+  setStep(0);
+
   ScrollTrigger.matchMedia({
     '(min-width: 901px)': () => {
-      const st = ScrollTrigger.create({
-        trigger: '#anatomy', start: 'top top', end: 'bottom bottom', scrub: 0.6, animation: aTl,
-        onUpdate: (self) => setStep(self.progress),
-      });
       const dist = () => track.scrollWidth - innerWidth;
       const size = () => { museum.style.height = (innerHeight + dist()) + 'px'; };
       size();
@@ -180,12 +183,7 @@
         x: () => -dist(), ease: 'none',
         scrollTrigger: { trigger: museum, start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true, onRefreshInit: size },
       });
-      return () => { st.kill(); tw.kill(); museum.style.height = ''; gsap.set(track, { x: 0 }); };
-    },
-    '(max-width: 900px)': () => {
-      const st = ScrollTrigger.create({ trigger: '.anatomy__stage', start: 'top 70%', once: true, onEnter: () => aTl.play() });
-      aTl.pause(0);
-      return () => st.kill();
+      return () => { tw.kill(); museum.style.height = ''; gsap.set(track, { x: 0 }); };
     },
   });
 
