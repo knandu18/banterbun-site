@@ -54,6 +54,17 @@
   $$('.mascot').forEach((m) => m.addEventListener('click', (e) => boop(m, e)));
 
   // (touch screens get no red cursor badge: it sat under the thumb. The hellos and card flips still play.)
+
+  // phones: the top bar is see-through; its text turns light while it sits over a dark section
+  const barEl = $('#bar');
+  if (barEl && touch && 'IntersectionObserver' in window) {
+    const dark = new Set();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => (en.isIntersecting ? dark.add(en.target) : dark.delete(en.target)));
+      barEl.classList.toggle('is-dark', dark.size > 0);
+    }, { rootMargin: '0px 0px -93% 0px' }); // only the strip under the bar counts
+    $$('.plus, .foot').forEach((s) => io.observe(s));
+  }
   if (bun) bun.addEventListener('click', (e) => boop(bun, e, true)); // the hero already says hello in its bubble
 
   // ---------- mega wordmark fills the width ----------
@@ -233,14 +244,14 @@
     gsap.from(r.children, { y: 40, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.06, scrollTrigger: { trigger: r, start: 'top 88%' } });
   });
   $$('.label').forEach((l) => gsap.from(l, { '--w': 0, opacity: 0, x: -20, duration: 0.8, ease: 'expo.out', scrollTrigger: { trigger: l, start: 'top 90%' } }));
-  gsap.from('.perks li', { opacity: 0, x: 30, duration: 0.7, ease: 'expo.out', stagger: 0.07, scrollTrigger: { trigger: '.perks', start: 'top 80%' } });
+  gsap.from('.perks li', { opacity: 0, y: 16, duration: 0.6, ease: 'power2.out', stagger: 0.06, scrollTrigger: { trigger: '.perks', start: 'top 85%' } });
 
   // poses
   gsap.fromTo('.manifesto__bun', { yPercent: 30, rotate: 8 }, { yPercent: -30, rotate: -4, ease: 'none', scrollTrigger: { trigger: '.manifesto', start: 'top bottom', end: 'bottom top', scrub: true } });
   gsap.from('.museum__why', { yPercent: 60, rotate: 20, opacity: 0, duration: 1, ease: 'back.out(1.8)', scrollTrigger: { trigger: '.museum', start: 'top 60%' } });
   gsap.to('.museum__why', { rotate: -3, duration: 1.4, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-  gsap.from('.plus__bun', { y: 80, opacity: 0, duration: 1, ease: 'back.out(2)', scrollTrigger: { trigger: '.plus', start: 'top 55%' } });
-  gsap.to('.plus__bun', { y: -14, duration: 0.5, ease: 'power1.out', yoyo: true, repeat: -1, repeatDelay: 0.2 });
+  // one calm entrance, then it stays still (it hops when tapped)
+  gsap.from('.plus__bun', { y: 40, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: '.plus', start: 'top 60%' } });
 
   // finale
   gsap.fromTo('.mega__bun', { yPercent: 70 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.mega', start: 'top bottom', end: 'bottom bottom', scrub: true } });

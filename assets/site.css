@@ -76,7 +76,8 @@ em { font-style: normal; font-family: var(--hand); color: var(--pen); font-size:
    Also no full-screen grain or blended top bar: both force a repaint of the whole page on every scroll frame. */
 @media (hover: none), (pointer: coarse) {
   body::after { display: none; }
-  html .bar { mix-blend-mode: normal; color: var(--ink); background: rgba(243, 238, 226, .94); border-bottom: 1px solid rgba(22, 23, 18, .12); padding-top: 14px; padding-bottom: 14px; }
+  html .bar { mix-blend-mode: normal; color: var(--ink); background: transparent; transition: color .25s; }
+  html .bar.is-dark { color: var(--paper); }
   .cursor { display: none; }
 }
 .has-cursor, .has-cursor a, .has-cursor button, .has-cursor [data-cursor] { cursor: none; }
