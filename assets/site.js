@@ -53,25 +53,7 @@
   }
   $$('.mascot').forEach((m) => m.addEventListener('click', (e) => boop(m, e)));
 
-  // touch screens have no cursor: pop the red badge ("Boop", "Fix it", ...) where the finger tapped.
-  // Listens for 'click', which the browser only fires for a real tap: never for a swipe or a scroll.
-  const badge = $('#cursor');
-  if (badge && matchMedia('(hover: none), (pointer: coarse)').matches) {
-    document.addEventListener('click', (e) => {
-      if (e.pointerType === 'mouse' || (!e.clientX && !e.clientY)) return; // ignore mouse and keyboard "clicks"
-      const t = e.target.closest('[data-cursor]');
-      if (!t) return;
-      $('span', badge).textContent = t.dataset.cursor;
-      badge.style.left = e.clientX + 'px';
-      badge.style.top = (e.clientY - 56) + 'px';
-      badge.animate([
-        { opacity: 0, scale: '.3', rotate: '-12deg' },
-        { opacity: 1, scale: '1.12', rotate: '-4deg', offset: 0.25 },
-        { opacity: 1, scale: '1', rotate: '0deg', offset: 0.7 },
-        { opacity: 0, scale: '.85', rotate: '4deg' },
-      ], { duration: reduce ? 500 : 900, easing: 'cubic-bezier(.22,1,.36,1)' });
-    }, { passive: true });
-  }
+  // (touch screens get no red cursor badge: it sat under the thumb. The hellos and card flips still play.)
   if (bun) bun.addEventListener('click', (e) => boop(bun, e, true)); // the hero already says hello in its bubble
 
   // ---------- mega wordmark fills the width ----------
