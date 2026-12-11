@@ -1,87 +1,206 @@
 (() => {
-  const shot = location.search.includes('shot');
-  if (shot) document.documentElement.classList.add('shot');
-  const reduce = shot || matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-
-  // ---- reveal on scroll
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-  $$('.rv').forEach((el) => io.observe(el));
-
-  // ---- headline correction plays once the page has painted
-  requestAnimationFrame(() => setTimeout(() => $('.hero').classList.add('is-ready'), reduce ? 0 : 200));
-
-  // ---- hero chat: messages arrive one by one, then loop
-  const steps = $$('#chat [data-step]');
-  let si = 0;
-  function nextStep() {
-    if (si < steps.length) { steps[si++].classList.add('on'); setTimeout(nextStep, si === 3 ? 1900 : 1100); }
-    else setTimeout(() => { steps.forEach((s) => s.classList.remove('on')); si = 0; setTimeout(nextStep, 700); }, 4200);
-  }
-  if (reduce) steps.forEach((s) => s.classList.add('on')); else setTimeout(nextStep, 900);
-
-  // ---- bunny leans toward the pointer
-  const bunny = $('#heroBunny');
-  if (!reduce && bunny && matchMedia('(pointer:fine)').matches) {
-    addEventListener('pointermove', (e) => {
-      const x = (e.clientX / innerWidth - .5) * 18, y = (e.clientY / innerHeight - .5) * 12;
-      bunny.style.setProperty('--bx', x + 'px'); bunny.style.setProperty('--by', y + 'px');
-    }, { passive: true });
-  }
-
-  // ---- nav hides on scroll down, shows on scroll up
-  const nav = $('#nav'); let lastY = scrollY;
-  addEventListener('scroll', () => {
-    const y = scrollY; nav.classList.toggle('is-hidden', y > lastY && y > 400); lastY = y;
-  }, { passive: true });
-
-  // ---- the Why? demo
-  const DATA = [
-    { wrote: 'Ayer <span class="w">voy</span> a la playa con mis amigos.', fixed: 'Ayer <del>voy</del> <ins>fui</ins> a la playa con mis amigos.',
-      why: '“Ayer” (yesterday) is a finished moment, so Spanish uses the simple past: <b>voy</b> becomes <b>fui</b>.' },
-    { wrote: 'J’ai une question très <span class="w">important</span>.', fixed: 'J’ai une question très <del>important</del> <ins>importante</ins>.',
-      why: '<i>Question</i> is a feminine noun, so the adjective takes the feminine ending: important → import<b>ante</b>.' },
-    { wrote: 'Ich <span class="w">habe</span> nach Berlin gefahren.', fixed: 'Ich <del>habe</del> <ins>bin</ins> nach Berlin gefahren.',
-      why: 'Verbs of moving from A to B, like <i>fahren</i>, build the past with <b>sein</b>, not <i>haben</i>.' },
-    { wrote: '日本語<span class="w">を</span>上手です。', fixed: '日本語<del>を</del><ins>が</ins>上手です。',
-      why: '上手 (good at) describes a skill. The thing you’re good at is marked with <b>が</b>, not を.' },
-    { wrote: 'I <span class="w">am living</span> here since 2019.', fixed: 'I <del>am living</del> <ins>have been living</ins> here since 2019.',
-      why: '<i>Since</i> + a starting point means it began in the past and is still true, so English uses the <b>present perfect</b>.' },
-  ];
-  const sent = $('#dSentence'), fix = $('#dFix'), whyBtn = $('#dWhy'), reason = $('#dReason'), rtxt = $('#dReasonTxt'), meta = $('#dMeta');
-  let cur = 0;
-  function show(i) {
-    cur = i;
-    sent.innerHTML = DATA[i].wrote; meta.textContent = 'You wrote';
-    fix.hidden = false; whyBtn.hidden = true; reason.classList.remove('on');
-    $$('.tab').forEach((t) => t.setAttribute('aria-selected', String(+t.dataset.i === i)));
-  }
-  fix.addEventListener('click', () => {
-    sent.innerHTML = DATA[cur].fixed; meta.textContent = 'Your partner corrected it';
-    fix.hidden = true; whyBtn.hidden = false; whyBtn.focus({ preventScroll: true });
-  });
-  whyBtn.addEventListener('click', () => {
-    rtxt.innerHTML = DATA[cur].why; reason.classList.add('on'); whyBtn.hidden = true;
-  });
-  $$('.tab').forEach((t) => t.addEventListener('click', () => show(+t.dataset.i)));
-  $('.tabs').addEventListener('keydown', (e) => {
-    if (!['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
-    e.preventDefault();
-    const n = (cur + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1) + DATA.length) % DATA.length;
-    show(n); $$('.tab')[n].focus();
-  });
-  show(0);
-
-  // ---- end bunny hops when it scrolls in
-  const eb = $('#endBunny');
-  if (eb && !reduce) {
-    new IntersectionObserver(([e], o) => {
-      if (e.isIntersecting) { eb.animate([{ transform: 'translateY(60px) scale(.9)' }, { transform: 'translateY(-18px) scale(1.03)' }, { transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.34,1.56,.64,1)' }); o.disconnect(); }
-    }, { threshold: .3 }).observe(eb);
-  }
-
+  const root = document.documentElement;
+  const shot = root.classList.contains('shot');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const desktop = matchMedia('(min-width: 901px)');
   const yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
+
+  // ---------- museum cards work with or without motion ----------
+  $$('.card[tabindex]').forEach((c) => {
+    const flip = () => c.classList.toggle('is-fixed');
+    c.addEventListener('click', flip);
+    c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+  });
+
+  // ---------- bunny says hello in many languages ----------
+  const hellos = ['Hola!', 'Ciao!', 'Salut!', 'こんにちは', 'Hallo!', 'Olá!', 'नमस्ते', '안녕!', 'Merhaba!', '你好!', 'Hi!'];
+  let hi = 0;
+  const bun = $('#bun'), bubble = $('#bunBubble');
+
+  // ---------- mega wordmark fills the width ----------
+  const mega = $('#mega');
+  function fitMega() {
+    if (!mega) return;
+    mega.style.fontSize = '100px';
+    const w = mega.scrollWidth, target = innerWidth - parseFloat(getComputedStyle($('.finale')).paddingLeft) * 2;
+    mega.style.fontSize = (100 * target / w) + 'px';
+  }
+  fitMega(); addEventListener('resize', fitMega);
+  document.fonts && document.fonts.ready.then(fitMega);
+
+  if (shot || reduce || !window.gsap) {
+    root.classList.add('is-static');
+    $('#intro') && $('#intro').remove();
+    if (bun) bun.addEventListener('click', () => { hi = (hi + 1) % hellos.length; bubble.textContent = hellos[hi]; });
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  // ---------- smooth scroll ----------
+  const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1 });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((t) => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    const t = $(a.getAttribute('href')); if (!t) return; e.preventDefault(); lenis.scrollTo(t, { duration: 1.4 });
+  }));
+
+  const useOf = (sel, scope = document) => $$(sel + ' use', scope);
+
+  // ---------- custom cursor ----------
+  const cur = $('#cursor');
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && cur) {
+    root.classList.add('has-cursor');
+    const xTo = gsap.quickTo(cur, 'x', { duration: 0.35, ease: 'power3' });
+    const yTo = gsap.quickTo(cur, 'y', { duration: 0.35, ease: 'power3' });
+    addEventListener('pointermove', (e) => { xTo(e.clientX); yTo(e.clientY); cur.style.opacity = 1; }, { passive: true });
+    const label = $('span', cur);
+    document.addEventListener('pointerover', (e) => {
+      const t = e.target.closest('[data-cursor], a, button');
+      if (t) { label.textContent = t.dataset.cursor || 'Why?'; cur.classList.add('is-big'); } else cur.classList.remove('is-big');
+    });
+  }
+
+  // ---------- intro + hero ----------
+  const heroTl = gsap.timeline({ paused: true });
+  gsap.set('.hl__in', { yPercent: 110 });
+  gsap.set('.note--right', { opacity: 0, scale: 0.6, rotate: -18 });
+  gsap.set(bun, { yPercent: 40, rotate: 12, opacity: 0 });
+  gsap.set(['.hero__foot', '.bar'], { opacity: 0 });
+  heroTl
+    .to('.hl__in', { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.12 })
+    .to(bun, { yPercent: 0, rotate: 0, opacity: 1, duration: 1.2, ease: 'elastic.out(1, .55)' }, 0.25)
+    .to(['.hero__foot', '.bar'], { opacity: 1, duration: 0.8 }, 0.5)
+    .to(useOf('.hero .wrong > .ink--scribble'), { strokeDashoffset: 0, duration: 0.6, ease: 'power2.inOut' }, 0.95)
+    .to('.note--right', { opacity: 1, scale: 1, rotate: -7, duration: 0.7, ease: 'back.out(2.2)' }, 1.4)
+    .to(useOf('.note--right .ink--arrow'), { strokeDashoffset: 0, duration: 0.4 }, 1.6)
+    .to('.hero .marker', { scaleX: 1, duration: 0.7, ease: 'power3.inOut' }, 1.75);
+
+  const intro = $('#intro');
+  if (intro && !sessionStorage.getItem('bb-intro')) {
+    sessionStorage.setItem('bb-intro', '1');
+    lenis.stop();
+    gsap.set('.intro__word span', { yPercent: 105 });
+    gsap.timeline({ onComplete: () => { intro.remove(); lenis.start(); } })
+      .to('.intro__word span', { yPercent: 0, duration: 0.9, ease: 'expo.out', stagger: 0.04 })
+      .to('.intro__line use', { strokeDashoffset: 0, duration: 0.6, ease: 'power2.inOut' }, 0.5)
+      .to('.intro__word span', { yPercent: -210, duration: 0.6, ease: 'expo.in', stagger: 0.025 }, 1.35)
+      .to('.intro__line', { opacity: 0, duration: 0.3 }, 1.4)
+      .to(intro, { yPercent: -100, duration: 0.9, ease: 'expo.inOut' }, 1.7)
+      .add(() => heroTl.play(), 2.0);
+  } else {
+    intro && intro.remove();
+    heroTl.play();
+  }
+
+  // bunny: follow the pointer a little, say hello on click
+  if (bun) {
+    const img = $('img', bun);
+    addEventListener('pointermove', (e) => {
+      const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+      gsap.to(img, { x: x * 26, y: y * 16, rotate: x * 6, duration: 0.8, ease: 'power3' });
+    }, { passive: true });
+    bun.addEventListener('click', () => {
+      hi = (hi + 1) % hellos.length;
+      gsap.timeline()
+        .to(bun, { y: -40, duration: 0.22, ease: 'power2.out' })
+        .to(bun, { y: 0, duration: 0.6, ease: 'bounce.out' })
+        .fromTo(bubble, { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(3)', onStart: () => { bubble.textContent = hellos[hi]; } }, 0.05);
+    });
+    gsap.to(bubble, { y: -8, duration: 1.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    // hero parallax on scroll
+    gsap.to(bun, { yPercent: -30, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('.hero__title', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  }
+
+  // ---------- manifesto: words light up, the pen changes its mind ----------
+  const mt = $('#manifestoText');
+  if (mt) {
+    const split = new SplitText(mt, { type: 'words', wordsClass: 'word' });
+    const words = split.words.filter((w) => !w.closest('.note'));
+    gsap.set('.note--brave', { opacity: 0, scale: 0.6, rotate: -16 });
+    gsap.to(words, { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: mt, start: 'top 78%', end: 'bottom 55%', scrub: true } });
+    ScrollTrigger.create({
+      trigger: '.strike', start: 'top 58%', once: true,
+      onEnter: () => gsap.timeline()
+        .to(useOf('.strike .ink--scribble'), { strokeDashoffset: 0, duration: 0.5, ease: 'power2.inOut' })
+        .to('.note--brave', { opacity: 1, scale: 1, rotate: -6, duration: 0.6, ease: 'back.out(2.4)' }, 0.35),
+    });
+    gsap.to('.hi', { '--hx': 1, ease: 'none', scrollTrigger: { trigger: '.hi', start: 'top 70%', end: 'top 50%', scrub: true } });
+  }
+
+  // ---------- anatomy of a correction ----------
+  const typed = $('#typed');
+  const chars = new SplitText(typed, { type: 'chars', charsClass: 'ch' }).chars.filter((c) => !c.closest('.fix'));
+  const stepN = $('#stepN'), stepBar = $('#stepBar'), steps = $$('#steps li');
+  const aTl = gsap.timeline({ defaults: { ease: 'power2.out' } });
+  gsap.set('[data-a]', { opacity: 0, y: 30 });
+  gsap.set(chars, { opacity: 0 });
+  // four equal beats: 0–1 say it, 1–2 tap the slip, 2–3 fix it, 3–4 the why
+  gsap.set('.fix', { x: 0, xPercent: -50, rotate: -6 });
+  aTl
+    .to('[data-a="0"]', { opacity: 1, y: 0, duration: 0.3 }, 0)
+    .to('[data-a="1"]', { opacity: 1, y: 0, duration: 0.3 }, 0.15)
+    .to(chars, { opacity: 1, duration: 0.01, stagger: 0.6 / chars.length }, 0.3)
+    .to(useOf('.slip .ink--loop'), { strokeDashoffset: 0, duration: 0.7, ease: 'power1.inOut' }, 1.15)
+    .to(useOf('.slip .ink--scribble'), { strokeDashoffset: 0, duration: 0.45, ease: 'power2.inOut' }, 2.1)
+    .fromTo('.fix', { opacity: 0, scale: 0.4, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: 'back.out(2.5)' }, 2.45)
+    .to('.why[data-a]', { opacity: 1, y: 0, duration: 0.45 }, 3.1)
+    .to(useOf('.why__arrow'), { strokeDashoffset: 0, duration: 0.4 }, 3.3)
+    .fromTo('.anatomy__bun', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.6, ease: 'back.out(2)' }, 3.4)
+    .to({}, { duration: 0.3 }, 4);
+
+  const total = aTl.duration();
+  const marks = [0, 1 / total, 2 / total, 3 / total];
+  let cur2 = -1;
+  function setStep(p) {
+    let i = 0; marks.forEach((m, k) => { if (p >= m) i = k; });
+    if (i !== cur2) { cur2 = i; stepN.textContent = '0' + (i + 1); steps.forEach((li, k) => li.classList.toggle('on', k === i)); }
+    stepBar.style.transform = `scaleX(${p})`;
+  }
+
+  // ---------- museum: sideways gallery ----------
+  const museum = $('#museum'), track = $('#track');
+
+  ScrollTrigger.matchMedia({
+    '(min-width: 901px)': () => {
+      const st = ScrollTrigger.create({
+        trigger: '#anatomy', start: 'top top', end: 'bottom bottom', scrub: 0.6, animation: aTl,
+        onUpdate: (self) => setStep(self.progress),
+      });
+      const dist = () => track.scrollWidth - innerWidth;
+      const size = () => { museum.style.height = (innerHeight + dist()) + 'px'; };
+      size();
+      const tw = gsap.to(track, {
+        x: () => -dist(), ease: 'none',
+        scrollTrigger: { trigger: museum, start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true, onRefreshInit: size },
+      });
+      return () => { st.kill(); tw.kill(); museum.style.height = ''; gsap.set(track, { x: 0 }); };
+    },
+    '(max-width: 900px)': () => {
+      const st = ScrollTrigger.create({ trigger: '.anatomy__stage', start: 'top 70%', once: true, onEnter: () => aTl.play() });
+      aTl.pause(0);
+      return () => st.kill();
+    },
+  });
+
+  // ---------- reveals ----------
+  $$('.museum h2, .plus__title, .finale__ask').forEach((h) => {
+    const s = new SplitText(h, { type: 'lines', linesClass: 'ln', mask: 'lines' });
+    gsap.from(s.lines, { yPercent: 110, duration: 1, ease: 'expo.out', stagger: 0.1, scrollTrigger: { trigger: h, start: 'top 82%' } });
+  });
+  $$('.row').forEach((r) => {
+    gsap.from(r.children, { y: 40, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.06, scrollTrigger: { trigger: r, start: 'top 88%' } });
+  });
+  $$('.label').forEach((l) => gsap.from(l, { '--w': 0, opacity: 0, x: -20, duration: 0.8, ease: 'expo.out', scrollTrigger: { trigger: l, start: 'top 90%' } }));
+  gsap.from('.perks li', { opacity: 0, x: 30, duration: 0.7, ease: 'expo.out', stagger: 0.07, scrollTrigger: { trigger: '.perks', start: 'top 80%' } });
+
+  // finale
+  ScrollTrigger.create({ trigger: '.finale__ask', start: 'top 70%', once: true, onEnter: () => gsap.to(useOf('.finale .ink--scribble'), { strokeDashoffset: 0, duration: 0.6, delay: 0.6, ease: 'power2.inOut' }) });
+  gsap.fromTo('.mega__bun', { yPercent: 70 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.mega', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+
+  addEventListener('load', () => ScrollTrigger.refresh());
 })();

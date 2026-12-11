@@ -5,303 +5,232 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Banterbun — Say it wrong. Then say it right.</title>
 <meta name="description" content="Banterbun is a language exchange app. Chat with native speakers, send voice notes, and get every correction with the reason why.">
-<meta name="theme-color" content="#F7F3E8">
+<meta name="theme-color" content="#F3EEE2">
 <meta property="og:title" content="Banterbun — Say it wrong. Then say it right.">
 <meta property="og:description" content="Chat with people who speak the language. Every correction comes with the reason why.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/img/icon-512.png">
+<meta property="og:url" content="https://banterbun.com/">
+<meta property="og:image" content="https://banterbun.com/assets/img/icon-512.png">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/Metropolis-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/NanumPen.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
-<script>document.documentElement.classList.remove('no-js')</script>
+<script>document.documentElement.classList.remove('no-js');if(location.search.indexOf('shot')>-1)document.documentElement.classList.add('shot')</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="nav" id="nav">
-  <div class="nav__bar">
-    <a class="brand" href="#top" aria-label="Banterbun home">
-      <img src="assets/img/bunny-300.png" alt="" width="40" height="40">
-      <b>banterbun</b>
-    </a>
-    <ul class="nav__links">
-      <li><a href="#why">The Why?</a></li>
-      <li><a href="#how">How it works</a></li>
-      <li><a href="#features">Features</a></li>
-      <li><a href="#plus">Plus</a></li>
-    </ul>
-    <a class="btn" href="#get">Get<span class="long">&nbsp;the app</span></a>
-  </div>
+<!-- hand-drawn strokes, reused -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="scribble" pathLength="1" d="M4 30 C34 18 60 40 96 26 S160 14 196 30 S258 40 296 20 C250 34 200 46 150 38 S50 36 10 46"/>
+    <path id="loop" pathLength="1" d="M150 8 C230 6 296 22 294 50 C292 80 220 94 140 92 C64 90 6 76 8 48 C10 22 70 8 160 12"/>
+    <path id="arrow" pathLength="1" d="M72 6 C66 30 46 48 12 58 M12 58 C20 52 24 46 26 40 M12 58 C20 60 28 60 36 58"/>
+    <path id="under" pathLength="1" d="M4 14 C60 6 140 18 200 10 S280 8 296 12"/>
+  </defs>
+</svg>
+
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro__word"><span>b</span><span>a</span><span>n</span><span>t</span><span>e</span><span>r</span><span>b</span><span>u</span><span>n</span></div>
+  <svg class="intro__line" viewBox="0 0 300 20" preserveAspectRatio="none"><use href="#under"/></svg>
+</div>
+
+<div class="cursor" id="cursor" aria-hidden="true"><span>Why?</span></div>
+
+<header class="bar" id="bar">
+  <a class="bar__brand" href="#top" aria-label="Banterbun home">banterbun</a>
+  <span class="bar__mid">Language exchange, with reasons</span>
+  <a class="bar__cta" href="#get" data-cursor="Soon!"><i></i>Coming soon to Google Play</a>
 </header>
 
 <main id="main">
 
-<!-- ============ HERO ============ -->
+<!-- ================= HERO ================= -->
 <section class="hero" id="top">
-  <div class="wrap hero__grid">
-    <div class="hero__copy">
-      <span class="eyebrow rv"><i></i>Language exchange, with reasons</span>
-      <h1 class="rv" style="--dl:.08s" aria-label="Say it wrong. Then say it right.">
-        <span class="line" aria-hidden="true">Say it <span class="fix"><span class="fix__wrong">wrong</span><span class="fix__right">right ✓</span><span class="why-chip">Why?</span></span>.</span>
-        <span class="line say-right" aria-hidden="true">Then say it right.</span>
-      </h1>
-      <p class="lead rv" style="--dl:.16s">Chat with people who speak the language. Every correction comes with the reason why.</p>
-      <div class="hero__cta rv" style="--dl:.24s">
-        <span class="btn btn--store" role="img" aria-label="Coming soon to Google Play">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#8ED462" d="M3.6 1.8 13.3 12l-9.7 10.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Z"/><path fill="#F5E211" d="m16.6 8.6-3.3 3.4 3.3 3.4 3.8-2.2c.8-.5.8-1.7 0-2.2l-3.8-2.4Z"/><path fill="#FEA2C6" d="M3.6 1.8c.3-.2.8-.2 1.2 0l11.8 6.8-3.3 3.4L3.6 1.8Z"/><path fill="#2BA0FF" d="M13.3 12l3.3 3.4-11.8 6.8c-.4.2-.9.2-1.2 0L13.3 12Z"/></svg>
-          <span><small>Coming soon to</small>Google Play</span>
-        </span>
-        <a class="btn btn--paper" href="#why">See the Why? <span aria-hidden="true">↓</span></a>
-      </div>
-      <p class="hero__note rv" style="--dl:.3s">Android first. iPhone after.</p>
-    </div>
+  <div class="hero__stage">
+  <h1 class="hero__title" aria-label="Say it wrong. Then say it right.">
+    <span class="hl" aria-hidden="true"><span class="hl__in">Say it <span class="wrong">wrong<svg class="ink ink--scribble" viewBox="0 0 300 60" preserveAspectRatio="none"><use href="#scribble"/></svg><span class="note note--right">right!<svg class="ink ink--arrow" viewBox="0 0 80 64"><use href="#arrow"/></svg></span></span>.</span></span>
+    <span class="hl" aria-hidden="true"><span class="hl__in">Then say it <span class="right"><b class="marker"></b>right.</span></span></span>
+  </h1>
 
-    <div class="stage rv" style="--dl:.2s" aria-label="A Banterbun chat where Marta corrects a Spanish sentence and explains why" role="img">
-      <img class="stage__bunny" id="heroBunny" src="assets/img/bunny-300.png" alt="" width="250" height="250">
-      <div class="sticker sticker--hello" aria-hidden="true"><img src="assets/img/flags/fl_it.png" alt="">Ciao!</div>
-      <div class="sticker sticker--streak" aria-hidden="true"><b>🔥 12</b>day streak</div>
-      <div class="sticker sticker--xp" aria-hidden="true">+15 XP</div>
 
-      <div class="phone" aria-hidden="true">
-        <div class="phone__screen">
-          <div class="phone__notch"></div>
-          <div class="ph-head">
-            <div class="av" style="background:var(--pink)">M<img src="assets/img/flags/fl_es.png" alt=""></div>
-            <div><b>Marta</b><span>● online · Madrid</span></div>
-            <div class="flame">🔥12</div>
-          </div>
-          <div class="ph-body" id="chat">
-            <div class="b b--in" data-step>¡Hola! ¿Qué hiciste el finde? ☀️</div>
-            <div class="b b--out" data-step>Ayer voy a la playa con mis amigos!</div>
-            <div class="ph-corr" data-step>
-              <div class="tag">Marta corrected you</div>
-              <p>Ayer <del>voy</del> <ins>fui</ins> a la playa</p>
-              <span class="why">Why?</span>
-              <p class="why-txt">“Ayer” is finished time, so use the past: voy → fui.</p>
-            </div>
-            <div class="b b--out" data-step>Ahh, fui! Gracias 🙏</div>
-            <div class="ph-typing" data-step><i></i><i></i><i></i></div>
-          </div>
-          <div class="ph-comp"><div>Message</div><span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div>
-        </div>
-      </div>
-    </div>
+
+  <button class="bun" id="bun" type="button" aria-label="Say hello to the Banterbun bunny" data-cursor="Boop">
+    <span class="bun__bubble" id="bunBubble" aria-live="polite">Hola!</span>
+    <img src="assets/img/bunny.png" alt="" width="600" height="600">
+  </button>
+  </div>
+  <div class="hero__foot">
+    <p class="hero__lead">Chat with people who speak the language you're learning.<br>Every correction comes with the reason <em>why</em>.</p>
+    <a class="hero__scroll" href="#manifesto" data-cursor="Go!"><span>Scroll</span><i></i></a>
   </div>
 </section>
 
-<!-- ============ RIBBON ============ -->
-<div class="ribbon" aria-label="Hello in many languages">
-  <div class="ribbon__track">
-    <ul>
-      <li><img src="assets/img/flags/fl_es.png" alt="">Hola</li>
-      <li><img src="assets/img/flags/fl_fr.png" alt="">Bonjour</li>
-      <li><img src="assets/img/flags/fl_jp.png" alt="">こんにちは</li>
-      <li><img src="assets/img/flags/fl_it.png" alt="">Ciao</li>
-      <li><img src="assets/img/flags/fl_br.png" alt="">Olá</li>
-      <li><img src="assets/img/flags/fl_de.png" alt="">Hallo</li>
-      <li><img src="assets/img/flags/fl_in.png" alt="">नमस्ते</li>
-      <li><img src="assets/img/flags/fl_kr.png" alt="">안녕하세요</li>
-      <li><img src="assets/img/flags/fl_cn.png" alt="">你好</li>
-      <li><img src="assets/img/flags/fl_tr.png" alt="">Merhaba</li>
-      <li><img src="assets/img/flags/fl_eg.png" alt="">مرحبا</li>
-      <li><img src="assets/img/flags/fl_gb.png" alt="">Hello</li>
-    </ul>
-    <ul aria-hidden="true">
-      <li><img src="assets/img/flags/fl_es.png" alt="">Hola</li>
-      <li><img src="assets/img/flags/fl_fr.png" alt="">Bonjour</li>
-      <li><img src="assets/img/flags/fl_jp.png" alt="">こんにちは</li>
-      <li><img src="assets/img/flags/fl_it.png" alt="">Ciao</li>
-      <li><img src="assets/img/flags/fl_br.png" alt="">Olá</li>
-      <li><img src="assets/img/flags/fl_de.png" alt="">Hallo</li>
-      <li><img src="assets/img/flags/fl_in.png" alt="">नमस्ते</li>
-      <li><img src="assets/img/flags/fl_kr.png" alt="">안녕하세요</li>
-      <li><img src="assets/img/flags/fl_cn.png" alt="">你好</li>
-      <li><img src="assets/img/flags/fl_tr.png" alt="">Merhaba</li>
-      <li><img src="assets/img/flags/fl_eg.png" alt="">مرحبا</li>
-      <li><img src="assets/img/flags/fl_gb.png" alt="">Hello</li>
-    </ul>
-  </div>
-</div>
+<!-- ================= MANIFESTO ================= -->
+<section class="manifesto" id="manifesto">
+  <div class="label"><span>(01)</span><span>The idea</span></div>
+  <p class="manifesto__text" id="manifestoText">Most language apps want you to be <span class="strike">perfect<svg class="ink ink--scribble" viewBox="0 0 300 60" preserveAspectRatio="none"><use href="#scribble"/></svg></span> <span class="note note--brave">brave</span>. We'd rather you just talk. Say the thing. Get it a little wrong. Someone who grew up speaking it fixes it, and tells you <span class="hi">why</span>. That's how it sticks.</p>
+</section>
 
-<!-- ============ THE WHY ============ -->
-<section class="sec why-sec" id="why">
-  <div class="wrap">
-    <div class="sec__head">
-      <h2 class="rv">Every fix comes with a <em>Why?</em></h2>
-      <p class="lead rv" style="--dl:.1s">A red line tells you that you were wrong. A reason tells you how to be right next time. Try it.</p>
-    </div>
-
-    <div class="demo rv" style="--dl:.1s">
-      <div class="tabs" role="tablist" aria-label="Pick a language">
-        <button class="tab" role="tab" aria-selected="true" data-i="0"><img src="assets/img/flags/fl_es.png" alt=""><div>Spanish<span>Past tense</span></div></button>
-        <button class="tab" role="tab" aria-selected="false" data-i="1"><img src="assets/img/flags/fl_fr.png" alt=""><div>French<span>Gender</span></div></button>
-        <button class="tab" role="tab" aria-selected="false" data-i="2"><img src="assets/img/flags/fl_de.png" alt=""><div>German<span>haben or sein</span></div></button>
-        <button class="tab" role="tab" aria-selected="false" data-i="3"><img src="assets/img/flags/fl_jp.png" alt=""><div>Japanese<span>Particles</span></div></button>
-        <button class="tab" role="tab" aria-selected="false" data-i="4"><img src="assets/img/flags/fl_gb.png" alt=""><div>English<span>Since + tense</span></div></button>
+<!-- ================= ANATOMY (pinned) ================= -->
+<section class="anatomy" id="anatomy">
+  <div class="anatomy__pin">
+    <div class="label"><span>(02)</span><span>Anatomy of a correction</span></div>
+    <div class="anatomy__grid">
+      <div class="anatomy__side">
+        <div class="counter"><span class="counter__n" id="stepN">01</span><span class="counter__of">/04</span></div>
+        <ol class="anatomy__steps" id="steps">
+          <li class="on">You say it.</li>
+          <li>A native speaker taps the slip.</li>
+          <li>They fix it.</li>
+          <li>And tell you why.</li>
+        </ol>
+        <div class="progress"><i id="stepBar"></i></div>
       </div>
 
-      <div class="card" role="tabpanel" aria-live="polite">
-        <div class="card__meta"><span id="dMeta">You wrote</span></div>
-        <p class="sentence" id="dSentence"></p>
-        <div class="card__actions">
-          <button class="btn btn--lime" id="dFix">Correct it</button>
-          <button class="btn btn--pink" id="dWhy" hidden>Why?</button>
+      <div class="anatomy__stage" aria-label="Example: you write “Ayer voy a la playa con mis amigos.” Marta from Madrid corrects voy to fui and explains that ayer is finished time, so Spanish uses the past tense." role="img">
+        <div class="msg msg--them" data-a="0">
+          <span class="who"><b>Marta</b> · Madrid</span>
+          ¿Qué hiciste el finde?
         </div>
-        <div class="reason" id="dReason">
-          <img src="assets/img/bunny-300.png" alt="" width="68" height="68">
-          <div class="reason__bubble"><span class="lbl">The reason</span><span id="dReasonTxt"></span></div>
+        <div class="msg msg--me" data-a="1">
+          <span class="typed" id="typed">Ayer <span class="slip">voy<svg class="ink ink--loop" viewBox="0 0 300 100" preserveAspectRatio="none"><use href="#loop"/></svg><svg class="ink ink--scribble" viewBox="0 0 300 60" preserveAspectRatio="none"><use href="#scribble"/></svg><span class="fix">fui</span></span> a la playa con mis amigos.</span>
         </div>
+        <div class="why" data-a="3">
+          <svg class="ink ink--arrow why__arrow" viewBox="0 0 80 64"><use href="#arrow"/></svg>
+          <p>“Ayer” is finished time,<br>so Spanish uses the past:<br><b>voy → fui</b></p>
+          <span class="why__sig">— Marta</span>
+        </div>
+        <img class="anatomy__bun" src="assets/img/bunny-300.png" alt="" width="300" height="300" data-a="3">
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ HOW ============ -->
-<section class="sec" id="how">
-  <div class="wrap">
-    <div class="sec__head">
-      <h2 class="rv">Three steps. Zero flashcards.</h2>
-      <p class="lead rv" style="--dl:.1s">You learn a language by using it with someone who already speaks it. Banterbun just makes that easy.</p>
+<!-- ================= MISTAKE MUSEUM (horizontal) ================= -->
+<section class="museum" id="museum">
+  <div class="museum__pin">
+    <div class="museum__head">
+      <div class="label"><span>(03)</span><span>Mistake museum</span></div>
+      <h2>Tap a mistake.<br>Learn the <em>why</em>.</h2>
     </div>
-    <ol class="steps">
-      <li class="step rv" style="--c:var(--grass)">
-        <div class="step__n">1</div>
-        <div class="step__art" aria-hidden="true">
-          <span class="pill"><img src="assets/img/flags/fl_jp.png" alt="">Speaks Japanese</span>
-          <span class="pill"><img src="assets/img/flags/fl_gb.png" alt="">Learning English</span>
-        </div>
-        <h3>Find your people</h3>
-        <p>Explore people who speak the language you want, and want the one you speak. Say hi with a message request.</p>
-      </li>
-      <li class="step rv" style="--c:var(--lemon); --dl:.1s">
-        <div class="step__n">2</div>
-        <div class="step__art" aria-hidden="true">
-          <span class="pill" style="background:var(--lime)">▶&nbsp;
-            <span class="wave"><i style="--h:12px;--d:0s"></i><i style="--h:26px;--d:.1s"></i><i style="--h:18px;--d:.2s"></i><i style="--h:30px;--d:.3s"></i><i style="--h:14px;--d:.4s"></i><i style="--h:24px;--d:.5s"></i><i style="--h:10px;--d:.6s"></i><i style="--h:20px;--d:.7s"></i></span>
-            &nbsp;0:14</span>
-        </div>
-        <h3>Banter</h3>
-        <p>Text, voice notes and photos. Talk about your day, your food, your football team. Real conversation, not drills.</p>
-      </li>
-      <li class="step rv" style="--c:var(--pink); --dl:.2s">
-        <div class="step__n">3</div>
-        <div class="step__art" aria-hidden="true">
-          <span class="pill"><del>goed</del>&nbsp;<ins>went</ins></span>
-          <span class="pill" style="background:var(--rose-soft);color:var(--rose)">Why?</span>
-        </div>
-        <h3>Get the Why?</h3>
-        <p>Your partner taps a message, fixes it and adds the reason. You help them the same way. Everyone gets better.</p>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<!-- ============ FEATURES ============ -->
-<section class="sec" id="features" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec__head">
-      <h2 class="rv">More than a chat app.</h2>
-      <p class="lead rv" style="--dl:.1s">A small social world for people learning languages, built to feel safe and friendly.</p>
-    </div>
-    <div class="bento">
-      <article class="tile tile--a rv">
-        <h3>Posts and statuses</h3>
-        <p>Share a photo of what you cooked, a word you learned, a sunset. Statuses disappear after a day.</p>
-        <div class="feed" aria-hidden="true">
-          <div class="post"><div class="ring"><span>K</span></div><b>Kenji</b>Today's word: 木漏れ日 — sunlight through leaves 🌿<div class="heart">♥ 24</div></div>
-          <div class="post"><div class="ring"><span>A</span></div><b>Ana</b>Made pão de queijo with my exchange partner 🧀<div class="heart">♥ 41</div></div>
-          <div class="post"><div class="ring"><span>P</span></div><b>Priya</b>Finally ordered coffee in French without switching to English ☕<div class="heart">♥ 63</div></div>
-        </div>
+    <div class="museum__track" id="track">
+      <article class="card card--paper" tabindex="0" data-cursor="Fix it">
+        <header><span>Spanish</span><span>01</span></header>
+        <p class="card__s">Ayer <span class="x">voy<i class="fx">fui</i></span> a la playa.</p>
+        <p class="card__why">“Ayer” is a finished moment, so Spanish uses the simple past.</p>
+        <span class="card__hint">Tap to correct</span>
       </article>
-      <article class="tile tile--b rv" style="--dl:.08s">
-        <div class="k">10 min</div>
-        <h3>Voice notes</h3>
-        <p>Hear how it really sounds. Up to 2 minutes a note, or 10 with Plus.</p>
+      <article class="card card--ink" tabindex="0" data-cursor="Fix it">
+        <header><span>French</span><span>02</span></header>
+        <p class="card__s">Une question très <span class="x">important<i class="fx">importante</i></span>.</p>
+        <p class="card__why"><i>Question</i> is feminine, so the adjective takes the feminine ending.</p>
+        <span class="card__hint">Tap to correct</span>
       </article>
-      <article class="tile tile--c rv">
-        <div aria-hidden="true">
-          <div class="toggle">Private account <span class="switch"></span></div>
-          <div class="toggle">Show last seen <span class="switch off"></span></div>
-          <div class="toggle">Read receipts <span class="switch"></span></div>
-        </div>
-        <h3>Private by choice</h3>
-        <p>Make your account private and choose who sees your posts.</p>
+      <article class="card card--grass" tabindex="0" data-cursor="Fix it">
+        <header><span>German</span><span>03</span></header>
+        <p class="card__s">Ich <span class="x">habe<i class="fx">bin</i></span> nach Berlin gefahren.</p>
+        <p class="card__why">Moving from A to B, like <i>fahren</i>, builds the past with <i>sein</i>.</p>
+        <span class="card__hint">Tap to correct</span>
       </article>
-      <article class="tile tile--d rv" style="--dl:.08s">
-        <div class="k" style="color:var(--rose)">18</div>
-        <h3>Safe by default</h3>
-        <p>Teens only meet teens, and adults only meet adults. Block or report anyone in two taps.</p>
+      <article class="card card--paper" tabindex="0" data-cursor="Fix it">
+        <header><span>Japanese</span><span>04</span></header>
+        <p class="card__s" lang="ja">日本語<span class="x">を<i class="fx">が</i></span>上手です。</p>
+        <p class="card__why">The thing you're good at (上手) is marked with が, not を.</p>
+        <span class="card__hint">Tap to correct</span>
       </article>
-      <article class="tile tile--e rv" style="--dl:.16s">
-        <img class="bunny-sm" src="assets/img/bunny-300.png" alt="" width="120" height="120">
-        <div class="k">Yours.</div>
-        <h3>Leave any time</h3>
-        <p>Delete your account from Settings. Your photos and voice notes go with it.</p>
+      <article class="card card--lime" tabindex="0" data-cursor="Fix it">
+        <header><span>English</span><span>05</span></header>
+        <p class="card__s">I <span class="x">am living<i class="fx">have lived</i></span> here since 2019.</p>
+        <p class="card__why"><i>Since</i> + a starting point that's still true → present perfect.</p>
+        <span class="card__hint">Tap to correct</span>
       </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PLUS ============ -->
-<section class="sec plus" id="plus">
-  <div class="wrap">
-    <div class="sec__head">
-      <div>
-        <span class="eyebrow rv">Banterbun Plus</span>
-        <h2 class="rv" style="margin-top:24px">Free to talk. Plus to go further<span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></h2>
+      <div class="card card--end">
+        <p>Every language.<br>Every <em>why</em>.</p>
       </div>
-      <p class="lead rv" style="--dl:.1s">Chatting, corrections and the Why? are free for everyone. Plus is for people who want more of everything.</p>
-    </div>
-    <ul class="perks">
-      <li class="rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2C2E2A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><b>50 new people a day</b><span>Instead of 10. Start more conversations.</span></div></li>
-      <li class="rv" style="--dl:.05s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2C2E2A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><b>See who visited you</b><span>Your profile visitors, newest first.</span></div></li>
-      <li class="rv" style="--dl:.1s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2C2E2A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><b>Filter by language</b><span>And by country, or who's online now.</span></div></li>
-      <li class="rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2C2E2A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><b>10-minute voice notes</b><span>Say more in a single note.</span></div></li>
-      <li class="rv" style="--dl:.05s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2C2E2A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><b>Hide your last seen</b><span>And turn off read receipts.</span></div></li>
-      <li class="rv" style="--dl:.1s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2C2E2A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><b>Blue Plus tick</b><span>And a spot near the top of Explore.</span></div></li>
-    </ul>
-    <div class="plus__foot rv">
-      <span>Prices are announced at launch.</span>
-      <a class="btn" href="#get">Be there at launch</a>
     </div>
   </div>
 </section>
 
-<!-- ============ END ============ -->
-<section class="end" id="get">
-  <div class="wrap">
-    <h2 class="rv">Ready to say it wrong?</h2>
-    <p class="lead rv" style="--dl:.1s">Banterbun is coming to Google Play soon, then to the App Store.</p>
-    <div class="hero__cta rv" style="--dl:.18s">
-      <span class="btn btn--store" role="img" aria-label="Coming soon to Google Play">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#8ED462" d="M3.6 1.8 13.3 12l-9.7 10.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Z"/><path fill="#F5E211" d="m16.6 8.6-3.3 3.4 3.3 3.4 3.8-2.2c.8-.5.8-1.7 0-2.2l-3.8-2.4Z"/><path fill="#FEA2C6" d="M3.6 1.8c.3-.2.8-.2 1.2 0l11.8 6.8-3.3 3.4L3.6 1.8Z"/><path fill="#2BA0FF" d="M13.3 12l3.3 3.4-11.8 6.8c-.4.2-.9.2-1.2 0L13.3 12Z"/></svg>
-        <span><small>Coming soon to</small>Google Play</span>
-      </span>
+<!-- ================= INDEX ================= -->
+<section class="index" id="inside">
+  <div class="label"><span>(04)</span><span>What's inside</span></div>
+  <ul class="rows">
+    <li class="row" data-cursor="Yes!">
+      <span class="row__n">01</span><h3>Voice notes</h3>
+      <p>Hear how it really sounds. Two minutes a note, ten with Plus.</p>
+    </li>
+    <li class="row" data-cursor="Yes!">
+      <span class="row__n">02</span><h3>Posts &amp; statuses</h3>
+      <p>Share what you cooked, a word you learned. Statuses vanish after a day.</p>
+    </li>
+    <li class="row" data-cursor="Yes!">
+      <span class="row__n">03</span><h3>Private by choice</h3>
+      <p>Go private and approve who sees your posts. Block or report in two taps.</p>
+    </li>
+    <li class="row" data-cursor="Yes!">
+      <span class="row__n">04</span><h3>Teens with teens</h3>
+      <p>Under-18s only meet under-18s. Adults only meet adults. No exceptions.</p>
+    </li>
+    <li class="row" data-cursor="Yes!">
+      <span class="row__n">05</span><h3>Leave any time</h3>
+      <p>Delete your account from Settings. Your photos and voice notes go with it.</p>
+    </li>
+  </ul>
+</section>
+
+<!-- ================= PLUS ================= -->
+<section class="plus" id="plus">
+  <div class="label label--inv"><span>(05)</span><span>Banterbun Plus</span></div>
+  <div class="plus__grid">
+    <h2 class="plus__title">Free to talk.<br><span>Plus</span> to go further.</h2>
+    <div class="plus__body">
+      <p class="plus__lead">Chats, corrections and every <em>why</em> are free, for everyone, forever. Plus is for when you want more of everything.</p>
+      <ul class="perks">
+        <li><b>50</b><span>new people a day, instead of 10</span></li>
+        <li><b>10′</b><span>voice notes, instead of 2 minutes</span></li>
+        <li><b>Seen</b><span>see who visited your profile</span></li>
+        <li><b>Filter</b><span>by language, country, or who's online now</span></li>
+        <li><b>Ghost</b><span>hide your last seen, turn off read receipts</span></li>
+        <li><b>Tick</b><span>the blue Plus tick, and a spot near the top of Explore</span></li>
+      </ul>
+      <p class="plus__price">Prices announced at launch.</p>
     </div>
-    <img class="end__bunny" id="endBunny" src="assets/img/bunny.png" alt="The Banterbun bunny waving hello" width="400" height="400" loading="lazy">
+  </div>
+</section>
+
+<!-- ================= FINALE ================= -->
+<section class="finale" id="get">
+  <p class="finale__ask">Ready to say it <span class="wrong wrong--sm">wrong<svg class="ink ink--scribble" viewBox="0 0 300 60" preserveAspectRatio="none"><use href="#scribble"/></svg></span>?</p>
+  <div class="finale__cta">
+    <span class="store" role="img" aria-label="Coming soon to Google Play">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 1.8 13.3 12l-9.7 10.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Zm13 6.8-3.3 3.4 3.3 3.4 3.8-2.2c.8-.5.8-1.7 0-2.2l-3.8-2.4ZM3.6 1.8c.3-.2.8-.2 1.2 0l11.8 6.8-3.3 3.4L3.6 1.8Zm9.7 10.2 3.3 3.4-11.8 6.8c-.4.2-.9.2-1.2 0L13.3 12Z"/></svg>
+      <span><small>Coming soon to</small>Google Play</span>
+    </span>
+    <span class="finale__ios">iPhone after that.</span>
+  </div>
+  <div class="mega" aria-hidden="true">
+    <img class="mega__bun" src="assets/img/bunny.png" alt="" width="600" height="600" loading="lazy">
+    <span class="mega__word" id="mega">banterbun</span>
   </div>
 </section>
 </main>
 
 <footer class="foot">
-  <div class="wrap">
-    <div class="foot__row">
-      <a class="brand" href="#top"><img src="assets/img/bunny-300.png" alt="" width="40" height="40"><b>banterbun</b></a>
-      <nav aria-label="Footer">
-        <a href="privacy.html">Privacy</a>
-        <a href="delete-account.html">Delete account</a>
-        <a href="mailto:hello@banterbun.com">Contact</a>
-      </nav>
-    </div>
-    <div class="foot__small">
-      <span>© <span id="yr">2026</span> Banterbun</span>
-      <span>Made for people who'd rather talk than tap flashcards.</span>
-    </div>
-  </div>
+  <span>© <span id="yr">2026</span> Banterbun</span>
+  <nav aria-label="Footer">
+    <a href="privacy.html">Privacy</a>
+    <a href="delete-account.html">Delete account</a>
+    <a href="mailto:hello@banterbun.com">Contact</a>
+  </nav>
+  <span>Made for people who'd rather talk than tap flashcards.</span>
 </footer>
 
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/SplitText.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/site.js" defer></script>
 </body>
 </html>
