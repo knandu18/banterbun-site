@@ -72,7 +72,11 @@ em { font-style: normal; font-family: var(--hand); color: var(--pen); font-size:
 .cursor span { font: 400 26px/1 var(--hand); color: var(--paper); opacity: 0; transform: scale(.5); transition: opacity .2s, transform .35s var(--ease); white-space: nowrap; }
 .cursor.is-big { width: 92px; height: 92px; margin: -46px 0 0 -46px; }
 .cursor.is-big span { opacity: 1; transform: none; }
-@media (hover: none), (pointer: coarse) { .cursor { display: none; } }
+/* touch: no follower, but the badge pops up where you tap */
+@media (hover: none), (pointer: coarse) {
+  .cursor { width: 92px; height: 92px; margin: -46px 0 0 -46px; opacity: 0; transition: none; }
+  .cursor span { opacity: 1; transform: none; transition: none; }
+}
 .has-cursor, .has-cursor a, .has-cursor button, .has-cursor [data-cursor] { cursor: none; }
 
 /* ---------- top bar ---------- */
@@ -112,10 +116,10 @@ em { font-style: normal; font-family: var(--hand); color: var(--pen); font-size:
 @keyframes drip { 60%, 100% { transform: translateY(100%); } }
 
 .bun { position: absolute; z-index: 4; left: calc(var(--fs) * .12); bottom: calc(var(--fs) * (.82 * var(--lines) + .03) + var(--mb)); width: calc(var(--fs) * .8); transform-origin: 50% 100%; }
-.bun img { width: 100%; transform-origin: 50% 100%; transition: transform .5s var(--ease); }
-.bun:hover .bun__face { transform: rotate(-4deg) scale(1.02); }
+.bun img { width: 100%; transform-origin: 50% 100%; transition: rotate .5s var(--ease), scale .5s var(--ease); }
+@media (hover: hover) { .bun:hover .bun__face { rotate: -4deg; scale: 1.02; } }
 .bun .bun__wave { position: absolute; left: -2%; bottom: 0; width: 104%; opacity: 0; transform: translateY(8%) scale(.92); transition: opacity .2s, transform .45s cubic-bezier(.34,1.56,.64,1); }
-.bun .bun__face { transition: opacity .2s, transform .5s var(--ease); }
+.bun .bun__face { transition: opacity .2s, rotate .5s var(--ease), scale .5s var(--ease); }
 .bun.is-waving .bun__face { opacity: 0; }
 .bun.is-waving .bun__wave { opacity: 1; transform: none; }
 .bun__bubble {
@@ -207,10 +211,10 @@ em { font-style: normal; font-family: var(--hand); color: var(--pen); font-size:
 .index .label { margin-bottom: 0; border: 0; }
 .row { position: relative; display: grid; grid-template-columns: 70px 1fr minmax(240px, 30%); align-items: center; gap: 24px; padding: clamp(18px, 2.2vw, 30px) 0; border-top: 1px solid var(--ink); isolation: isolate; }
 .row::before { content: ""; position: absolute; inset: 0 calc(var(--gut) * -1); background: var(--lime); z-index: -1; transform: scaleY(0); transform-origin: bottom; transition: transform .5s var(--ease); }
-.row:hover::before { transform: scaleY(1); }
+@media (hover: hover) { .row:hover::before { transform: scaleY(1); } }
 .row__n { font: 600 13px/1 var(--sans); color: var(--pen); letter-spacing: .1em; }
-.row h3 { margin: 0; font: 800 clamp(40px, 6.6vw, 118px)/.9 var(--display); font-stretch: 75%; letter-spacing: -.045em; transition: transform .5s var(--ease); }
-.row:hover h3 { transform: translateX(.12em); }
+.row h3 { margin: 0; font: 800 clamp(40px, 6.6vw, 118px)/.9 var(--display); font-stretch: 75%; letter-spacing: -.045em; transition: translate .5s var(--ease); }
+@media (hover: hover) { .row:hover h3 { translate: .12em 0; } }
 .row p { margin: 0; color: var(--ink-2); font-size: clamp(15px, 1.15vw, 18px); max-width: 34ch; }
 
 /* ---------- plus ---------- */
@@ -288,8 +292,9 @@ em { font-style: normal; font-family: var(--hand); color: var(--pen); font-size:
   .museum__track { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; scrollbar-width: none; }
   .museum__track::-webkit-scrollbar { display: none; }
   .card { scroll-snap-align: center; width: 80vw; height: 400px; }
-  .row { grid-template-columns: 40px 1fr; }
-  .row p { grid-column: 2; }
+  .row { grid-template-columns: 1fr; gap: 8px; padding: 22px 0; }
+  .row__n, .row h3, .row p { grid-column: 1; }
+  .row h3 { font-size: clamp(40px, 12vw, 64px); }
   .plus__grid { grid-template-columns: 1fr; }
   .plus__side { position: static; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
   .plus__bun { margin-top: 0; flex: none; }

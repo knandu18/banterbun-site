@@ -47,6 +47,25 @@
     ], { duration: 900, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' }).onfinish = () => t.parentNode && t.parentNode.removeChild(t);
   }
   $$('.mascot').forEach((m) => m.addEventListener('click', (e) => boop(m, e)));
+
+  // touch screens have no cursor: pop the red badge ("Boop", "Fix it", ...) where the finger lands
+  const badge = $('#cursor');
+  if (badge && matchMedia('(hover: none), (pointer: coarse)').matches) {
+    document.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse') return;
+      const t = e.target.closest('[data-cursor]');
+      if (!t) return;
+      $('span', badge).textContent = t.dataset.cursor;
+      badge.style.left = e.clientX + 'px';
+      badge.style.top = (e.clientY - 56) + 'px';
+      badge.animate([
+        { opacity: 0, scale: '.3', rotate: '-12deg' },
+        { opacity: 1, scale: '1.12', rotate: '-4deg', offset: 0.25 },
+        { opacity: 1, scale: '1', rotate: '0deg', offset: 0.7 },
+        { opacity: 0, scale: '.85', rotate: '4deg' },
+      ], { duration: reduce ? 500 : 900, easing: 'cubic-bezier(.22,1,.36,1)' });
+    }, { passive: true });
+  }
   if (bun) bun.addEventListener('click', (e) => boop(bun, e));
 
   // ---------- mega wordmark fills the width ----------
@@ -123,25 +142,23 @@
     heroTl.play();
   }
 
-  // bunny: follow the pointer a little, say hello on click
+  // bunny: leans toward a mouse (never on touch, so scrolling can't shake it), says hello on click.
+  // It stays put while the page scrolls.
   if (bun) {
-    const img = $$('img', bun);
-    addEventListener('pointermove', (e) => {
-      const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
-      gsap.to(img, { x: x * 26, y: y * 16, rotate: x * 6, duration: 0.8, ease: 'power3' });
-    }, { passive: true });
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const img = $$('img', bun);
+      addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const x = e.clientX / innerWidth - 0.5;
+        gsap.to(img, { x: x * 18, rotate: x * 5, duration: 0.8, ease: 'power3' });
+      }, { passive: true });
+    }
     bun.addEventListener('click', () => {
       hi = (hi + 1) % hellos.length;
       bun.classList.add('is-waving'); clearTimeout(bun._t); bun._t = setTimeout(() => bun.classList.remove('is-waving'), 1700);
-      gsap.timeline()
-        .to(bun, { y: -40, duration: 0.22, ease: 'power2.out' })
-        .to(bun, { y: 0, duration: 0.6, ease: 'bounce.out' })
-        .fromTo(bubble, { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(3)', onStart: () => { bubble.textContent = hellos[hi]; } }, 0.05);
+      gsap.fromTo(bubble, { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(3)', onStart: () => { bubble.textContent = hellos[hi]; } });
     });
     gsap.to(bubble, { y: -8, duration: 1.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-    // hero parallax on scroll
-    gsap.to(bun, { yPercent: -30, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to('.hero__title', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   }
 
   // ---------- manifesto: words light up, the pen changes its mind ----------
